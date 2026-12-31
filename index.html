@@ -18,7 +18,7 @@
 .priceband{margin:25px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#111b31;color:white;border-radius:16px;padding:20px 24px}.priceband small{display:block;color:#c8d0e0;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700}.price{font-size:34px;font-weight:850;letter-spacing:-1px}.price span{font-size:13px;font-weight:500;color:#d7deeb;letter-spacing:0}
 section{padding:28px 42px;border-bottom:1px solid var(--line)}.sectionhead{display:flex;align-items:center;gap:12px;margin-bottom:17px}.num{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,#0788f8,#7614c9);color:white;font-size:12px;font-weight:800}.sectionhead h3{margin:0;font-size:19px;letter-spacing:-.3px}.sectionhead p{margin:2px 0 0;color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:#fff}.feature h4{margin:0 0 6px;font-size:13px}.feature p{margin:0;color:var(--muted);font-size:12px}.feature .icon{color:#6b22c9;margin-right:7px}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13px}thead{background:#f7f8fc}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{font-size:11px;color:#596579;text-transform:uppercase;letter-spacing:.7px}td:last-child,th:last-child{text-align:right;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.total td{font-weight:850;background:#f7f3ff;color:#4e16a5;font-size:14px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}thead{background:#f7f8fc}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{font-size:11px;color:#596579;text-transform:uppercase;letter-spacing:.7px}td:last-child,th:last-child{text-align:right;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.total td{font-weight:850;background:#f7f3ff;color:#4e16a5;font-size:14px}
 .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stackitem{padding:14px;border-radius:12px;background:#f8f9fd;border:1px solid var(--line)}.stackitem b{display:block;font-size:12px;margin-bottom:5px}.stackitem span{font-size:11px;color:var(--muted)}
 .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}.step{padding:9px 12px;background:#f4f2ff;border:1px solid #e5ddff;border-radius:9px;font-size:11px;font-weight:700;color:#5120a5}.arrow{color:#a0a8b8;font-weight:900}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mini h4{margin:0 0 10px;font-size:13px}.mini ul{margin:0;padding-left:18px;color:#596579;font-size:12px}.mini li{margin:6px 0}
@@ -27,7 +27,108 @@ section{padding:28px 42px;border-bottom:1px solid var(--line)}.sectionhead{displ
 .signatures{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:22px}.sign{border-top:1px solid #aeb6c5;padding-top:10px;color:#667085;font-size:11px}
 footer{padding:22px 42px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#7a8495;font-size:10px}.footerbrand{font-weight:800;color:#344054;letter-spacing:.3px}.actions{display:flex;justify-content:center;gap:10px;margin:18px 0}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:800;cursor:pointer;font-size:12px}.print{background:linear-gradient(90deg,#087cff,#7116c9);color:#fff}.save{background:#fff;border:1px solid #d9deea;color:#344054}
 @media(max-width:700px){header{padding:22px;flex-direction:column;align-items:flex-start}.quote-meta{text-align:left}.hero,section,footer{padding-left:22px;padding-right:22px}.hero h2{font-size:28px}.priceband{padding:16px;align-items:flex-start;flex-direction:column}.price{font-size:30px}.grid,.two,.terms{grid-template-columns:1fr}.stack{grid-template-columns:repeat(2,1fr)}footer{flex-direction:column;align-items:flex-start}.logo{max-width:100%;width:240px}}
-@media print{body{background:white}.page{max-width:none;margin:0;padding:0}.sheet{border:0;border-radius:0;box-shadow:none}.actions{display:none}header,section,.hero{break-inside:avoid} }
+@media(max-width:420px){.page{padding-left:8px;padding-right:8px}.hero h2{font-size:24px}.sectionhead h3{font-size:17px}.feature{padding:12px}.stack{grid-template-columns:1fr 1fr}.price{font-size:28px}}\n@media print{body{background:white}.page{max-width:none;margin:0;padding:0}.sheet{border:0;border-radius:0;box-shadow:none}.actions{display:none}header,section,.hero{break-inside:avoid} }
+
+/* === Visual clarity + polished motion layer === */
+:root{
+  --ink:#101828;
+  --muted:#475467;
+  --line:#d9e0ea;
+}
+html{scroll-behavior:smooth}
+body{
+  color:#101828;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(8,124,255,.075),transparent 28%),
+    radial-gradient(ellipse at 88% 92%,rgba(100,20,201,.065),transparent 30%),
+    #f3f6fb;
+}
+.page{padding-bottom:42px}
+.sheet{
+  border-color:#dce3ed;
+  box-shadow:0 20px 58px rgba(16,24,40,.12);
+  animation:sheet-enter .8s cubic-bezier(.2,.75,.25,1) both;
+}
+.topbar{
+  background:linear-gradient(90deg,#00a4ff,#5b19d5,#e90064,#00a4ff);
+  background-size:260% 100%;
+  animation:gradient-flow 8s ease-in-out infinite;
+}
+header,.hero,.section,.footer,.terms,.payment,.deliverables,.scope,.stack,.features{
+  animation:content-rise .7s ease both;
+}
+header{animation-delay:.08s}
+.hero{animation-delay:.14s}
+.brandtxt,.meta,.muted,.small,.note,.section p,.feature p,.card p,.table-note{
+  color:#475467 !important;
+}
+.eyebrow,.pill,.sectionhead,.feature h4,.card h4{color:#344054}
+.pill{
+  border-color:#d7c8ff;
+  background:#f2eaff;
+  color:#4c1d95 !important;
+}
+.gradient{
+  background-image:linear-gradient(90deg,#006bd6,#5916b8,#c2185b);
+}
+table{color:#101828}
+th{color:#fff !important}
+td{color:#344054}
+tr:nth-child(even) td{background-color:#f7f9fc}
+.total td{color:#101828 !important;font-weight:800}
+.price,.amount,.total-amount{color:#101828}
+a{color:#075fc7}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid #087cff;
+  outline-offset:3px;
+}
+.feature,.card,.stack-card,.section-card,.info-card{
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.feature:hover,.card:hover,.stack-card:hover,.section-card:hover,.info-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(16,24,40,.10);
+  border-color:#c6d4e6;
+}
+button,.button,.btn{
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+}
+button:hover,.button:hover,.btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.04);
+  box-shadow:0 8px 20px rgba(8,124,255,.18);
+}
+button:active,.button:active,.btn:active{transform:translateY(0) scale(.98)}
+.logo{transition:transform .35s ease,filter .35s ease}
+.logo:hover{transform:scale(1.025);filter:drop-shadow(0 5px 10px rgba(8,124,255,.12))}
+@keyframes sheet-enter{
+  from{opacity:0;transform:translateY(22px) scale(.992)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes content-rise{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes gradient-flow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@media(max-width:700px){
+  header{padding:22px 20px}
+  .hero{padding:28px 20px}
+  .section,.terms,.payment,.deliverables,.scope{padding-left:20px !important;padding-right:20px !important}
+  body{font-size:15px}
+  .meta,.small,.note{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -49,7 +150,7 @@ footer{padding:22px 42px 28px;display:flex;justify-content:space-between;align-i
 <div class="hero">
   <span class="pill">✦ SINGLE-VENDOR E-COMMERCE WEBSITE</span>
   <h2><span style="font-size:1.18em;letter-spacing:.3px">PARTY AVENUE</span><br><span class="gradient">Every Celebration, Beautifully Packed!</span></h2>
-    <div><small>One-time website development fee</small><div class="price">₹60,000 <span>+ 18% GST</span></div></div>
+    <div><small>One-time website development fee</small><div class="price">₹50,000 <span>+ 18% GST</span></div></div>
     <div style="font-size:12px;color:#d7deeb;max-width:240px">Responsive storefront · Admin order management · Supabase backend · Firebase Hosting</div>
   </div>
 </div>
@@ -89,9 +190,9 @@ footer{padding:22px 42px 28px;display:flex;justify-content:space-between;align-i
   <div class="tablewrap"><table>
     <thead><tr><th>Project</th><th>Commercial Fee</th></tr></thead>
     <tbody>
-      <tr><td>PARTY AVENUE -Complete single-vendor ecommerce website development, including all features and deliverables listed in this quotation</td><td>₹60000</td></tr>
-      <tr><td>GST @ 18%</td><td>₹8,100</td></tr>
-      <tr class="total"><td>Total Project Cost Including GST</td><td>₹53,100</td></tr>
+      <tr><td>PARTY AVENUE - Complete single-vendor e-commerce website development, including all features and deliverables listed in this quotation</td><td>₹50,000</td></tr>
+      <tr><td>GST @ 18% on ₹50,000</td><td>₹9,000</td></tr>
+      <tr class="total"><td>Total Project Cost Including GST</td><td>₹59,000</td></tr>
     </tbody>
   </table></div>
   <p style="font-size:11px;color:#667085;margin:10px 0 0">The development fee is quoted as one consolidated project price. No separate module-wise prices are applicable. Domain, hosting usage and recurring service charges remain separate as described below.</p>
@@ -104,7 +205,7 @@ footer{padding:22px 42px 28px;display:flex;justify-content:space-between;align-i
     <div class="feature"><h4>Days 9–11 · Backend & Admin</h4><p>Configure Supabase database, admin authentication, product/stock management and order management.</p></div>
     <div class="feature"><h4>Days 12–15 · Testing & Launch</h4><p>UPI QR checkout flow, responsive QA, client review, final fixes and Firebase Hosting deployment.</p></div>
   </div>
-  <div class="note"><b>Timeline dependency:</b> Delivery dates begin once the advance is received pricing, UPI QR/ID, policies and domain access. Delays in approvals or materials may extend the schedule.</div>
+  <div class="note"><b>Timeline dependency:</b> Delivery dates begin once the advance is received and the required pricing, UPI QR/ID, policies and domain access are provided. Delays in approvals or materials may extend the schedule.</div>
 </section>
 
 <section>
@@ -112,11 +213,11 @@ footer{padding:22px 42px 28px;display:flex;justify-content:space-between;align-i
   <div class="tablewrap"><table>
     <thead><tr><th>Milestone</th><th>Payment Trigger</th><th>Amount</th></tr></thead>
     <tbody>
-      <tr><td>1 · Project commencement</td><td>50% advance payable before development starts</td><td>₹22,500</td></tr>
-      <tr><td>2 · Project completion</td><td>Remaining 50% payable upon completion, client approval and before final handover</td><td>₹22,500</td></tr>
-      <tr class="total"><td colspan="2">Total Development Fee (excluding GST)</td><td>₹60000</td></tr>
-      <tr><td>GST @ 18% on project fee</td><td>Applicable across invoice</td><td>₹8,100</td></tr>
-      <tr class="total"><td colspan="2">Total Including GST</td><td>₹53,100</td></tr>
+      <tr><td>1 · Project commencement</td><td>50% advance of total invoice amount (including GST), payable before development starts</td><td>₹29,500</td></tr>
+      <tr><td>2 · Project completion</td><td>Remaining 50% of total invoice amount (including GST), payable upon completion, client approval and before final handover</td><td>₹29,500</td></tr>
+      <tr class="total"><td colspan="2">Total Development Fee (excluding GST)</td><td>₹50,000</td></tr>
+      <tr><td>GST @ 18% on project fee</td><td>Applicable across invoice</td><td>₹9,000</td></tr>
+      <tr class="total"><td colspan="2">Total Including GST</td><td>₹59,000</td></tr>
     </tbody>
   </table></div>
 </section>
